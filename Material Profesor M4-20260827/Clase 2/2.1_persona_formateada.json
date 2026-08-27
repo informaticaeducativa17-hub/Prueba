@@ -1,0 +1,13 @@
+{
+    "nombre": "Martín",
+    "apellido": "Pérez",
+    "edad": 28,
+    "ciudad": "La Plata",
+    "profesion": "Programador",
+    "hobbies": [
+        "Leer",
+        "Programar",
+        "Andar en bicicleta"
+    ],
+    "activo": true
+}

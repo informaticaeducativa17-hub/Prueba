@@ -1,0 +1,219 @@
+## ¿Qué es JSON? ##
+
+JSON (JavaScript Object Notation) es un formato de intercambio de 
+datos basado en texto, ligero y fácil de leer tanto para las personas 
+como para las computadoras.
+
+Aunque originalmente fue creado para JavaScript, hoy es un estándar 
+utilizado por prácticamente todos los lenguajes de programación, como 
+Python, Java, C#, PHP, Go, Ruby, entre otros.
+
+Su principal función es representar y transportar información estructurada.
+
+
+
+## ¿Para qué sirve JSON? ##
+
+JSON se utiliza para intercambiar datos entre diferentes sistemas o aplicaciones.
+
+Algunos ejemplos son:
+  -Comunicación entre un navegador web y un servidor.
+  -Envío y recepción de datos mediante APIs REST.
+  -Almacenamiento de configuraciones. --> ver config.json
+  -Guardado de información en archivos.
+  -Intercambio de datos entre programas escritos en distintos lenguajes.
+
+
+Ejemplo cotidiano
+Supongamos que una tienda online necesita enviar la 
+información de un producto al navegador.
+
+En lugar de enviar texto sin formato:
+Nombre: Notebook
+Precio: 1500000
+Stock: 8
+
+
+Puede enviarlo como JSON:
+{
+    "nombre": "Notebook",
+    "precio": 1500000,
+    "stock": 8
+}
+De esta manera cualquier lenguaje puede interpretar fácilmente esos datos.
+
+
+
+## Estructura de un JSON ##
+
+Un JSON está formado por dos estructuras principales:
+  1-Objetos
+  2-Arreglos (Arrays)
+
+1. Objeto
+Un objeto es un conjunto de pares clave : valor.
+Siempre se escribe entre llaves {}.
+
+{
+    "nombre": "Ana",
+    "edad": 22,
+    "activo": true
+}
+
+Aquí tenemos tres pares clave-valor:
+Clave	Valor
+nombre	Ana
+edad	22
+activo	true
+
+
+2. Arreglo (Array)
+Un arreglo almacena una colección ordenada de valores.
+Se escribe entre corchetes [].
+
+[
+    "Python",
+    "Java",
+    "C++"
+]
+
+También puede contener objetos:
+
+[
+    {
+        "nombre": "Ana"
+    },
+    {
+        "nombre": "Luis"
+    }
+]
+
+
+
+## Tipos de datos que admite JSON ##
+
+JSON soporta únicamente seis tipos de datos.
+
+1. Cadenas (String)
+Siempre van entre comillas dobles.
+
+{
+    "nombre": "Martín"
+}
+
+2. Números
+Pueden ser enteros o decimales.
+
+{
+    "edad": 25,
+    "altura": 1.78
+}
+
+3. Booleanos
+Representan verdadero o falso.
+
+{
+    "activo": true,
+    "premium": false
+}
+
+En JSON los booleanos se escriben en minúsculas: true y false.
+
+4. Null
+Representa la ausencia de un valor.
+
+{
+    "telefono": null
+}
+
+5. Objetos
+Un objeto puede contener otros objetos.
+
+{
+    "persona": {
+        "nombre": "Ana",
+        "edad": 20
+    }
+}
+
+6. Arrays
+También puede contener listas.
+
+{
+    "materias": [
+        "Programación",
+        "Base de Datos",
+        "Matemática"
+    ]
+}
+
+Ejemplo de JSON completo
+{
+    "id": 101,
+    "nombre": "Juan Pérez",
+    "edad": 24,
+    "activo": true,
+    "direccion": {
+        "calle": "San Martín",
+        "numero": 1250,
+        "ciudad": "La Plata"
+    },
+    "telefonos": [
+        "2215551234",
+        "2214445678"
+    ],
+    "materias": [
+        {
+            "nombre": "Python",
+            "nota": 9
+        },
+        {
+            "nombre": "Base de Datos",
+            "nota": 8
+        }
+    ]
+}
+
+Este ejemplo contiene:
+ -Cadenas ("Juan Pérez")
+ -Números (101, 24)
+ -Booleanos (true)
+ -Objetos anidados (direccion)
+ -Arrays (telefonos, materias)
+ -Objetos dentro de arrays
+
+
+
+## Reglas importantes de JSON ##
+
+Para que un JSON sea válido debe cumplir ciertas reglas:
+  -Las claves deben escribirse entre comillas dobles.
+  -Las cadenas también utilizan comillas dobles.
+  -No se permiten comillas simples para claves o textos.
+  -No puede haber una coma después del último elemento.
+  -Los valores solo pueden ser:
+    -String
+    -Number
+    -Boolean
+    -Null
+    -Object
+    -Array
+
+Correcto
+{
+    "nombre": "Ana",
+    "edad": 20
+}
+
+Incorrecto (clave sin comillas)
+{
+    nombre: "Ana"
+}
+
+Incorrecto (coma final)
+{
+    "nombre": "Ana",
+    "edad": 20,
+}
+
+Validador de json online: https://jsonlint.com/

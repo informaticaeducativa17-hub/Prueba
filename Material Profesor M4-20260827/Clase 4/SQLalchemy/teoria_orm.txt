@@ -1,0 +1,74 @@
+¿Qué es un ORM?
+
+ORM significa Object-Relational Mapping, que en español podemos traducir como Mapeo Objeto-Relacional.
+
+Es una técnica que permite trabajar con una base de datos relacional utilizando objetos y clases del 
+lenguaje de programación, en lugar de tener que escribir SQL manualmente para cada operación.
+
+La idea central es establecer una correspondencia entre:
+| Programación orientada a objetos | Base de datos relacional |
+| -------------------------------- | ------------------------ |
+| Clase                            | Tabla                    |
+| Objeto                           | Fila/registro            |
+| Atributo                         | Columna                  |
+| Objeto relacionado               | Relación entre tablas    |
+
+
+Por ejemplo, tenemos una tabla:
+empleados
+--------------------------------
+id | nombre | puesto | salario
+--------------------------------
+1  | Ana    | Dev    | 850000
+2  | Juan   | QA     | 720000
+
+Con un ORM podríamos representarla mediante una clase:
+class Empleado:
+    nombre
+    puesto
+    salario
+
+Y un registro de la tabla:
+1 | Ana | Dev | 850000
+
+empleado = Empleado(
+    nombre="Ana",
+    puesto="Dev",
+    salario=850000
+)
+
+
+
+¿Para qué sirve un ORM?
+
+Principalmente, para simplificar la interacción entre una aplicación y una base de datos relacional.
+
+Sin ORM, normalmente escribiríamos SQL:
+INSERT INTO empleados
+(nombre, puesto, salario)
+VALUES
+('Ana', 'Dev', 850000);
+
+Con un ORM, podemos trabajar con objetos:
+empleado = Empleado(
+    nombre="Ana",
+    puesto="Dev",
+    salario=850000
+)
+
+session.add(empleado)
+session.commit()
+
+El ORM se encarga de traducir las operaciones sobre los objetos a operaciones SQL.
+
+Conceptualmente:
+Código Python
+     │
+     ▼
+    ORM
+     │
+     ▼
+   SQL
+     │
+     ▼
+Base de datos

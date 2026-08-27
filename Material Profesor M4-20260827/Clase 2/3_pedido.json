@@ -1,0 +1,56 @@
+{
+    "id_pedido": 10542,
+    "fecha": "2026-07-27T10:30:15",
+    "estado": "En preparación",
+    "pagado": true,
+    "cliente": {
+        "id": 201,
+        "nombre": "María González",
+        "email": "maria.gonzalez@email.com",
+        "telefono": "+54 11 4567-8910",
+        "direccion": {
+            "calle": "Av. San Martín 1234",
+            "ciudad": "La Plata",
+            "provincia": "Buenos Aires",
+            "codigo_postal": "1900"
+        }
+    },
+    "productos": [
+        {
+            "id": 501,
+            "nombre": "Notebook Lenovo IdeaPad",
+            "cantidad": 1,
+            "precio_unitario": 1250000.00
+        },
+        {
+            "id": 784,
+            "nombre": "Mouse Logitech M170",
+            "cantidad": 2,
+            "precio_unitario": 18500.50
+        },
+        {
+            "id": 932,
+            "nombre": "Mochila para Notebook",
+            "cantidad": 1,
+            "precio_unitario": 54999.99
+        }
+    ],
+    "metodo_pago": {
+        "tipo": "Tarjeta de crédito",
+        "cuotas": 6,
+        "ultimos_4_digitos": "4589"
+    },
+    "envio": {
+        "empresa": "Correo Argentino",
+        "tracking": "AR123456789",
+        "costo": 8500.00,
+        "entregado": false,
+        "fecha_estimada": "2026-07-30"
+    },
+    "descuento": {
+        "codigo": "BIENVENIDA10",
+        "porcentaje": 10
+    },
+    "observaciones": null,
+    "total": 1214999.89
+}

@@ -1,0 +1,10 @@
+<personas>
+    <persona>
+        <nombre>Ana</nombre>
+        <edad>22</edad>
+    </persona>
+    <persona>
+        <nombre>Carlos</nombre>
+        <edad>31</edad>
+    </persona>
+</personas>

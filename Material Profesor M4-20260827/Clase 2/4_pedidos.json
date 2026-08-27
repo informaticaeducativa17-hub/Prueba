@@ -1,0 +1,37 @@
+[
+    {
+        "id_pedido": 10542,
+        "fecha": "2026-07-27",
+        "cliente": "María González",
+        "estado": "En preparación",
+        "total": 1341999.89
+    },
+    {
+        "id_pedido": 10543,
+        "fecha": "2026-07-27",
+        "cliente": "Juan Pérez",
+        "estado": "Enviado",
+        "total": 85999.50
+    },
+    {
+        "id_pedido": 10544,
+        "fecha": "2026-07-28",
+        "cliente": "Ana Fernández",
+        "estado": "Entregado",
+        "total": 249999.99
+    },
+    {
+        "id_pedido": 10545,
+        "fecha": "2026-07-28",
+        "cliente": "Carlos Romero",
+        "estado": "Cancelado",
+        "total": 45999.00
+    },
+    {
+        "id_pedido": 10546,
+        "fecha": "2026-07-29",
+        "cliente": "Lucía Gómez",
+        "estado": "Pendiente de pago",
+        "total": 789500.75
+    }
+]

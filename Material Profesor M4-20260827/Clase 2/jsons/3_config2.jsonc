@@ -1,0 +1,11 @@
+// Configuración de un videojuego
+{
+    "resolucion": "1920x1080",
+    "pantalla_completa": true,
+    "volumen": 80,
+    "dificultad": "normal"
+}
+
+/* 
+Cada vez que el jugador abre el juego, estas configuraciones se cargan automáticamente.
+*/

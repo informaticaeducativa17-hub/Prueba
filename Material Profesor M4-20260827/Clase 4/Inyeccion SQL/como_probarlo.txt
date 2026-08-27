@@ -1,0 +1,46 @@
+-Primero ejecutar generar_empleados.py --> esto genera 10 generar_empleados
+
+-Ejecutar crud_vulnerable.py y buscar algun empleado, por ejemplo, Ana García
+
+-Luego buscar un empleado y escribir: ' OR '1'='1
+La aplicación terminará construyendo una consulta equivalente a:
+    SELECT id, nombre, edad, departamento, salario
+    FROM empleados
+    WHERE nombre = '' OR '1'='1'
+Como '1'='1' es verdadero, el WHERE termina seleccionando todos los registros.
+Ese es el momento importante. el problema no está en SELECT, ni en SQLite, ni en input(). 
+El problema es esta decisión:
+    sql = f"""
+        ...
+        WHERE nombre = '{nombre}'
+    """
+Se permitió que los datos del usuario se convirtieran en parte de la sintaxis SQL.
+
+-La versión segura de buscar_empleado() sería:
+    def buscar_empleado():
+
+        nombre = input("Ingrese el nombre a buscar: ")
+
+        conexion = conectar()
+        cursor = conexion.cursor()
+
+        cursor.execute("""
+            SELECT id, nombre, edad, departamento, salario
+            FROM empleados
+            WHERE nombre = ?
+        """, (nombre,))
+
+        empleados = cursor.fetchall()
+
+        conexion.close()
+
+        for empleado in empleados:
+            print(empleado)
+Ahora, aunque el usuario escriba:
+    ' OR '1'='1
+eso se interpreta como un valor de búsqueda, no como código SQL.
+
+IMPORTANTISIMO:
+La SQL Injection aparece cuando mezclamos código SQL con datos 
+proporcionados por el usuario. Las consultas parametrizadas 
+mantienen separados el código y los datos.

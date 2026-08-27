@@ -1,0 +1,65 @@
+¿Para qué sirve abrir una imagen en modo binario?
+Es muy común cuando necesitas enviar o procesar archivos.
+
+1. Subir una imagen a una API
+with open("imagen.jpg", "rb") as archivo:
+    requests.post(
+        url,
+        files={"file": archivo}
+    )
+
+La librería requests necesita los bytes del archivo.
+
+
+
+2. Codificar la imagen en Base64
+import base64
+
+with open("imagen.jpg", "rb") as archivo:
+    datos = base64.b64encode(archivo.read())
+
+print(datos)
+
+Esto se usa mucho para enviar imágenes en JSON.
+
+
+
+3. Procesarla con una librería
+Muchas bibliotecas (como Pillow, OpenCV o TensorFlow) trabajan 
+directamente con archivos binarios o con los bytes obtenidos del archivo.
+
+########### ########### ########### ###########
+
+Cualquier archivo que no sea texto plano suele abrirse 
+en modo binario (rb, wb, ab). Algunos ejemplos comunes:
+
+| Tipo de archivo | Extensión               | ¿Por qué en binario?                                 |
+| --------------- | ----------------------- | ---------------------------------------------------- |
+| Imágenes        | `.jpg`, `.png`, `.gif`  | Contienen bytes de píxeles y metadatos.              |
+| Videos          | `.mp4`, `.avi`, `.mov`  | Son secuencias de bytes codificados.                 |
+| Audio           | `.mp3`, `.wav`, `.flac` | Datos de sonido codificados.                         |
+| PDF             | `.pdf`                  | No es texto plano; tiene una estructura binaria.     |
+| Word            | `.docx`                 | Es un archivo comprimido con XML y recursos.         |
+| Excel           | `.xlsx`                 | También es un archivo ZIP con varios documentos XML. |
+| ZIP             | `.zip`, `.rar`          | Archivos comprimidos.                                |
+| Ejecutables     | `.exe`, `.bin`          | Código máquina.                                      |
+| Modelos de IA   | `.pt`, `.pth`, `.onnx`  | Pesos del modelo almacenados como bytes.             |
+
+########### ########### ###########
+
+Abrir un archivo en modo binario (rb) no significa que vayas a 
+interpretar su contenido manualmente. Lo más habitual es leer 
+los bytes para enviarlos, copiarlos, analizarlos o pasárselos 
+a otra librería. Estos son algunos casos reales para cada tipo de archivo:
+
+| Tipo de archivo                 | Ejemplos de uso al abrirlo con `rb`                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Imágenes** (`.jpg`, `.png`)   | Subirlas a una API, hacer reconocimiento de imágenes, calcular un hash, copiar el archivo, convertirlo a Base64. |
+| **Videos** (`.mp4`, `.avi`)     | Subirlos a YouTube o una API, procesarlos con OpenCV, extraer fotogramas, calcular su hash.                      |
+| **Audio** (`.mp3`, `.wav`)      | Enviarlo a un servicio de transcripción (Whisper), procesarlo con librosa, convertir formatos.                   |
+| **PDF** (`.pdf`)                | Enviarlo a una IA para extraer texto, adjuntarlo en un formulario web, copiarlo, firmarlo digitalmente.          |
+| **Word** (`.docx`)              | Subir documentos, almacenarlos en una base de datos, enviarlos por correo como adjunto.                          |
+| **Excel** (`.xlsx`)             | Cargarlo con `pandas`, enviarlo por una API, copiarlo o respaldarlo.                                             |
+| **ZIP** (`.zip`)                | Descomprimirlo, subirlo a la nube, hacer backups.                                                                |
+| **Ejecutables** (`.exe`)        | Calcular hashes, distribuirlos, verificar su integridad antes de ejecutarlos.                                    |
+| **Modelos IA** (`.pt`, `.onnx`) | Cargarlos en PyTorch o ONNX Runtime, subirlos a un servidor, almacenarlos.                                       |

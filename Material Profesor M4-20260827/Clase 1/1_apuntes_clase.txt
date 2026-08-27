@@ -1,0 +1,195 @@
+## Manejo de archivos ##
+Un archivo es una colección de datos almacenados en un sistema de almacenamiento (HD, SSD, USB, etc).
+Permiten a los usuarios y a los programas guardar y recuperar información de manera organizada y persistente.
+Los archivos pueden contener diversos tipos de datos, como texto, imágenes, audio, video, código fuente, etc.
+
+
+
+## El manejo de archivos en la programación es fundamental ##
+-Almacenamiento de Datos: Los programas a menudo necesitan almacenar datos de forma persistente, y los archivos 
+son una forma común de hacerlo.
+
+-Entrada y Salida: Los archivos son una forma eficaz de entrada y salida de datos. Los programas pueden leer 
+datos desde archivos para procesarlos o escribir datos en archivos para generar resultados.
+
+-Compartir Datos: Los archivos son una forma común de compartir datos entre programas y sistemas. Puedes exportar 
+datos desde una aplicación en un archivo y luego importarlos en otra.
+
+-Seguridad: Los archivos también juegan un papel importante en la seguridad de los datos. 
+Los archivos se pueden proteger mediante permisos de acceso y cifrado, lo que ayuda a garantizar que solo las 
+personas autorizadas puedan acceder a la información.
+
+-Registro y Auditoría: En empresas, el manejo de archivos es esencial para realizar un seguimiento de las actividades 
+y para fines de auditoría. Los registros de eventos se almacenan en archivos para que las acciones pasadas se puedan revisar y analizar.
+
+-Manipulación de Medios: En aplicaciones que trabajan con medios, como imágenes, audio y video, el manejo de 
+archivos es esencial para cargar, modificar y guardar estos medios.
+
+
+
+## Tipos de archivos ##
+En programación, se utilizan una variedad de tipos de archivos para almacenar y organizar código, datos y recursos.
+-Archivos de datos:
+.csv: Archivos de datos en formato CSV (valores separados por comas).
+.txt: Archivos de texto plano para almacenar datos.
+Archivos de documentos:
+.pdf: Documentos en formato PDF.
+.docx, .xlsx, .pptx: Documentos de Microsoft Office.
+.md: Archivos Markdown utilizados para documentación.
+
+-Archivos de recursos:
+.jpg, .png, .gif: Archivos de imágenes.
+.mp3, .wav: Archivos de audio.
+.css, .scss: Archivos de hojas de estilo para páginas web.
+.html: Archivos HTML para páginas web.
+Archivos de bases de datos:
+.db, .sqlite: Archivos de bases de datos SQLite.
+.sql: Archivos de secuencias de comandos SQL para crear y manipular bases de datos.
+
+
+
+## Archivos de texto y archivos binarios ##
+-Archivos de Texto:
+Almacenan datos en formato legible por humanos. Estos archivos están compuestos principalmente 
+por caracteres de texto y pueden ser abiertos y editados con editores de texto simples. 
+--Archivos de texto sin formato (.txt): Estos archivos contienen texto simple sin formato.
+--Archivos CSV (Valores Separados por Comas): Utilizados para almacenar datos tabulares, 
+como hojas de cálculo, en un formato de texto plano donde los valores están separados por comas u otros delimitadores.
+--Archivos JSON (Notación de Objetos JavaScript): Utilizados para almacenar datos estructurados en un formato legible por humanos y fácilmente interpretable por máquinas.
+
+-Archivos Binarios:
+Almacenan datos en un formato que no es legible directamente por humanos. Estos archivos 
+contienen información en formato binario, que puede ser interpretada por programas informáticos 
+específicos. Algunos ejemplos 
+--Archivos de imagen (como .jpg, .png, .gif): Almacenan información gráfica en un formato binario específico para imágenes.
+--Archivos de audio (como .mp3, .wav, .ogg): Almacenan datos de sonido en un formato binario que puede ser reproducido por reproductores de audio.
+--Archivos de video (como .mp4, .avi, .mkv): Almacenan datos de video en un formato binario que puede ser reproducido por reproductores de video.
+
+La distinción entre archivos de texto y binarios es importante porque afecta cómo se deben manejar 
+y procesar estos archivos. Los archivos de texto son legibles y se pueden abrir y modificar con un 
+editor de texto simple, mientras que los archivos binarios requieren software específico para su manipulación.
+
+
+
+## Operaciones comunes que se pueden realizar en un archivo ##
+-Abrir (open): Permite acceder al archivo para realizar operaciones de lectura o escritura. 
+Generalmente se especifica un modo de apertura, como lectura (r), escritura (w), o anexado (a).
+
+-Leer (read): Extrae el contenido del archivo, ya sea en su totalidad o por partes, 
+como línea por línea o en un número específico de caracteres.
+
+-Escribir (write): Inserta datos en el archivo. Si el archivo se abrió en modo de escritura (w), 
+cualquier contenido previo se sobrescribirá. En modo de anexado (a), se agregan datos al final 
+del archivo sin borrar el contenido anterior.
+
+-Cerrar (close): Libera el recurso del archivo para evitar problemas de acceso o corrupción. 
+Es importante cerrar el archivo cuando ya no se necesita.
+
+-Buscar/Posicionar (seek): Cambia la posición del cursor dentro del archivo, permitiendo leer o 
+escribir desde un punto específico.
+
+-Eliminar (delete): Elimina el archivo del sistema. Esta operación suele realizarse a través de 
+funciones del sistema o comandos específicos en ciertos lenguajes.
+
+-Renombrar (rename): Cambia el nombre de un archivo existente, y generalmente se realiza usando 
+una función específica del sistema o del lenguaje.
+
+
+
+## Apertura de archivos ##
+Una de las funciones más importantes que necesitamos usar a medida que trabajamos con 
+archivos en Python es open(), una función incorporada (built-in) que abre un archivo y 
+permite que nuestro programa tenga acceso a él.
+Esta es la sintaxis básica:
+nombre_archivo: es la ruta donde está el archivo (incluyendo la extensión)
+modo: Indica lo que quieres hacer con el archivo (leer, escribir, etc)
+
+
+
+## Modos disponibles ##
+Hay muchos modos de abrir un archivo, los más frecuente son:
+'r': Este es el modo por defecto. Abre archivo para lectura.
+'w': Este modo abre el archivo para escribir. Si el archivo no existe, crea un nuevo archivo. Si el archivo existe, lo trunca.
+'x': Crea un nuevo archivo. Si el archivo ya existe, la operación falla.
+'a': Abre el archivo en modo anexar. Si el archivo no existe, crea un nuevo archivo.
+'t': Se abre en modo texto.
+'b': Esto se abre en modo binario.
+'+': Esto abrirá un archivo para lectura y escritura (actualización)
+
+
+
+## Métodos para leer un archivo ##
+Para poder trabajar con objetos archivo, necesitamos tener una forma de "interactuar" con 
+ellos en nuestro programa y eso es exactamente lo que hacen los métodos.
+Los métodos para leer archivos son esenciales para interactuar con datos almacenados en el 
+sistema de archivos. Nos permiten acceder, procesar y manipular información de manera eficiente.
+Entre ellos tenemos a read(), readline(), readlines().
+
+read()
+Retorna todo el contenido del archivo como una cadena de caracteres.
+
+readline() vs. readlines()
+Podemos leer un archivo línea por línea con estos dos métodos. Son ligeramente diferentes, así que veámoslos en detalle.
+
+readline()
+Lee una línea del archivo. Mantiene el carácter de salto de línea (\n) al final de la cadena de caracteres. 
+Opcionalmente, podemos pasar el tamaño (size), el número máximo de caracteres que deseas incluir en el resultado.
+
+
+
+## Cierre de archivos ##
+Debemos cerrar el archivo luego de que la tarea ha sido completada para liberar los 
+recursos asociados al archivo. Para hacerlo, debemos llamar al método close()
+
+
+
+## Creación de archivos ##
+Podemos crear un archivo y guárdalo en una variable para usarlo en nuestro programa. Esto lo hacemos con el modo=“x”
+Si el archivo ya existe, nos arrojará un error.
+
+Otra forma que podemos crear un archivo y guárdalo en una variable es con el modo “w”, que en realidad lo que hace 
+es que le da permisos de escritura al archivo, pero una particularidad es que crea el archivo si este no existe.
+
+
+
+## Escritura de archivos ##
+-write(): se utiliza para escribir datos en un archivo. Puede ser usado para escribir 
+texto, bytes u otro tipo de datos en un archivo abierto en modo escritura.
+-write(): Si el archivo ya contiene datos, usar write() sin precaución sobrescribirá 
+completamente su contenido anterior. Si deseas agregar contenido sin borrar el existente, 
+puedes abrir el archivo en modo "a" (append) en lugar de "w".
+
+-writelines(): se utiliza para escribir una secuencia de cadenas (normalmente en forma de una lista) en un archivo. 
+Este método es comúnmente utilizado para escribir múltiples líneas de texto en un archivo de una sola vez.
+
+
+
+## Abrir un archivo para varias operaciones ##
+¿Cómo podemos realizar más de una operación con el mismo archivo en el mismo programa? Veamos qué ocurre si 
+intentamos hacerlo con los modos que hemos aprendido hasta el momento.
+Si abrimos un archivo en modo "r" (leer) y lo tratamos de modificar con write, obtendremos un error.
+Y lo mismo si queremos leer pero abrimos el archivo en modo escritura.
+
+Para leer el archivo y realizar otras operaciones en el mismo programa, debemos agregar el símbolo "+" al modo.
+En este caso podemos leer un archivo y escribirlo.
+
+
+
+## Gestores de contexto ##
+Los gestores de contexto o context managers son estructuras en Python que nos ayudarán muchísimo al trabajar con archivos. 
+Si usamos gestores de contexto, no necesitaremos recordar cerrar el archivo al final de nuestro programa y tendremos 
+acceso al archivo solamente en la parte específica del programa que escojamos, lo cual disminuye el riesgo de errores.
+
+El cuerpo de un gestor de contexto debe estar indentado, al igual que indentamos el cuerpo de los ciclos, de las funciones 
+y de las clases. Si el código no está indentado, no se considerará parte del gestor de contexto.
+El archivo se cierra automáticamente cuando se completa la ejecución del cuerpo del gestor de contexto.
+
+Luego de haber completado la ejecución del cuerpo del gestor de contexto, el archivo se cierra automáticamente, 
+así que no puede ser leído si no se abre nuevamente. Y si lo hacemos lanzará un error: operación de entrada/salida en un archivo cerrado.
+
+
+
+## Eliminar archivos ##
+Para eliminar un archivo, debemos importar un módulo llamado os que contiene funciones para interactuar con nuestro sistema operativo.
+Específicamente, necesitamos la función remove(). Esta función toma la ubicación o la ruta del archivo como argumento y elimina el archivo automáticamente.
+

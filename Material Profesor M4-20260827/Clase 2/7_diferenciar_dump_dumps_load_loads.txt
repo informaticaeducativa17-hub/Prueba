@@ -1,0 +1,13 @@
+Una forma muy sencilla de recordarlos es con esta tabla:
+
+| Función   | Entrada            | Salida             |
+| --------- | ------------------ | ------------------ |
+| `dump()`  | Objeto de Python   | Archivo `.json`    |
+| `dumps()` | Objeto de Python   | `str` (texto JSON) |
+| `load()`  | Archivo `.json`    | Objeto de Python   |
+| `loads()` | `str` (texto JSON) | Objeto de Python   |
+
+
+La regla nemotécnica queda así:
+ -Sin s → trabaja con archivos (dump() y load()).
+ -Con s → trabaja con strings (dumps() y loads()).

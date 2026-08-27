@@ -1,0 +1,54 @@
+1. ¿Qué es XML?
+XML (eXtensible Markup Language) es un lenguaje de marcado para almacenar e intercambiar datos.
+Utiliza etiquetas definidas por el usuario.
+Fue muy utilizado antes de la popularización de JSON y todavía se usa ampliamente en sistemas empresariales.
+
+<persona>
+    <nombre>Juan</nombre>
+    <edad>30</edad>
+    <ciudad>La Plata</ciudad>
+</persona>
+
+
+
+2. XML vs JSON
+| XML                                            | JSON                            |
+| ---------------------------------------------- | ------------------------------- |
+| Basado en etiquetas                            | Basado en pares clave-valor     |
+| Más verboso                                    | Más compacto                    |
+| Permite atributos                              | No posee atributos              |
+| Permite validación (XSD, DTD)                  | Validación mediante JSON Schema |
+| Muy usado en sistemas antiguos y empresariales | Predominante en APIs REST       |
+
+
+mismo dato en JSON:
+{
+    "nombre": "Juan",
+    "edad": 30,
+    "ciudad": "La Plata"
+}
+
+Hoy la mayoría de las APIs usan JSON:
+ -menor tamaño
+ -más fácil de leer
+ -conversión directa a objetos en muchos lenguajes
+
+
+
+3. ¿Dónde sigue apareciendo XML? (3 min)
+ejemplos reales:
+ -Archivos de configuración.
+ -RSS de noticias.
+ -Documentos Office (.docx, .xlsx son ZIP con XML).
+ -Android (layouts).
+ -SOAP Web Services.
+ -Archivos SVG.
+ -Maven (pom.xml).
+
+
+
+XML y JSON cumplen el mismo objetivo: representar e intercambiar información estructurada. 
+Actualmente JSON es el estándar en aplicaciones web y APIs REST por su simplicidad, pero 
+XML sigue siendo muy utilizado en sistemas empresariales, documentos y servicios heredados. 
+Como desarrolladores en Python, es importante conocer ambos formatos para poder trabajar 
+con distintas fuentes de datos.

@@ -1,0 +1,27 @@
+// Configuración de una aplicación
+{
+    "tema": "oscuro",
+    "idioma": "es",
+    "fuente": 14,
+    "guardar_automaticamente": true,
+    "carpeta_descargas": "C:/Users/Martin/Downloads"
+}
+
+/* 
+Cuando la aplicación se inicia, lee este archivo y configura automáticamente:
+    -El tema de la interfaz (claro u oscuro).
+    -El idioma de la aplicación.
+    -El tamaño de la fuente.
+    -Si debe guardar automáticamente los cambios.
+    -La carpeta predeterminada para las descargas.
+
+
+En Python podría leerse así:
+import json
+
+with open("config.json", "r", encoding="utf-8") as archivo:
+    configuracion = json.load(archivo)
+
+print("Tema:", configuracion["tema"])
+print("Idioma:", configuracion["idioma"])
+*/

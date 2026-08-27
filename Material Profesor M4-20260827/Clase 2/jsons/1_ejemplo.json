@@ -1,0 +1,25 @@
+{
+    "id": 101,
+    "nombre": "Juan Pérez",
+    "edad": 24,
+    "activo": true,
+    "direccion": {
+        "calle": "San Martín",
+        "numero": 1250,
+        "ciudad": "La Plata"
+    },
+    "telefonos": [
+        "2215551234",
+        "2214445678"
+    ],
+    "materias": [
+        {
+            "nombre": "Python",
+            "nota": 9
+        },
+        {
+            "nombre": "Base de Datos",
+            "nota": 8 
+        }
+    ]
+}
